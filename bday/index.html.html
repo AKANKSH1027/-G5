@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Netra! 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        .bg-gradient-romantic {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 25%, #fce7f3 50%, #fbcfe8 75%, #fce7f3 100%);
+            position: relative;
+        }
+        
+        .bg-gradient-romantic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="40" opacity="0.05">🌸</text></svg>'),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="30" opacity="0.05">🌺</text></svg>'),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="35" opacity="0.05">🌷</text></svg>');
+            background-size: 150px 150px, 200px 200px, 180px 180px;
+            background-position: 0 0, 100px 100px, 50px 50px;
+            pointer-events: none;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #ec4899, #f472b6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.5; transform: scale(0.8) rotate(180deg); }
+        }
+        
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .animate-heart-beat {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .animate-sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .floating-petal {
+            position: absolute;
+            animation: petalFall 12s linear infinite;
+            font-size: 24px;
+            opacity: 0;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+            border: 2px solid #fbcfe8;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+            border-color: #f472b6;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(236, 72, 153, 0.4);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #fce7f3 100%);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 30px 80px rgba(236, 72, 153, 0.4);
+            animation: fadeIn 0.5s ease;
+            border: 3px solid #fbcfe8;
+        }
+        
+        .close {
+            color: #ec4899;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+        
+        .close:hover {
+            color: #be185d;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            border: 3px solid #fbcfe8;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 30px;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.4);
+            border: 4px solid #fbcfe8;
+        }
+
+        .flower-decoration {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .image-placeholder {
+            background: linear-gradient(135deg, #fce7f3, #f9a8d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ec4899;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body class="bg-gradient-romantic">
+    <!-- Floating Petals Background -->
+    <div id="petals-container" style="position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></div>
+
+    <!-- Flower Decorations -->
+    <div class="flower-decoration" style="top: 10%; left: 5%; animation-delay: 0s;">🌸</div>
+    <div class="flower-decoration" style="top: 20%; right: 8%; animation-delay: 1s;">🌺</div>
+    <div class="flower-decoration" style="bottom: 15%; left: 10%; animation-delay: 2s;">🌷</div>
+    <div class="flower-decoration" style="bottom: 25%; right: 5%; animation-delay: 1.5s;">🌹</div>
+    <div class="flower-decoration" style="top: 50%; left: 3%; animation-delay: 3s;">🌼</div>
+    <div class="flower-decoration" style="top: 60%; right: 7%; animation-delay: 2.5s;">🌸</div>
+
+    <!-- Music Player -->
+    <div class="fixed top-4 right-4 z-50 bg-white/95 backdrop-blur-sm rounded-full px-6 py-3 shadow-lg flex items-center gap-3 border-2 border-pink-300">
+        <svg class="w-5 h-5 text-pink-500 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span class="text-sm font-semibold text-pink-600">NOTHING - Bruno Major 🌸</span>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative z-10 pt-12 pb-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex justify-center mb-6">
+                <div class="relative animate-float">
+                    <div class="text-6xl">🌸</div>
+                    <svg class="absolute -top-2 -right-2 w-8 h-8 text-pink-400 animate-sparkle" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-gradient mb-6 animate-fade-in">
+                Happy Birthday, Netra! 🎂
+            </h1>
+
+            <!-- Main Hero Image - Replace 'hero-image.jpg' with your store photo -->
+            <img 
+                 src="hero-image.jpg.jpeg" 
+                 alt="Netra"
+                 class="hero-image"
+            />
+
+
+            <p class="text-lg md:text-xl text-pink-800 max-w-2xl mx-auto animate-fade-in mt-8" style="animation-delay: 200ms;">
+                One year ago today, we met for the first time. Who knew that the girl who couldn't stand me would become the love of my life? 
+                Here's to 6 amazing months together, my Psyduck 💕
+            </p>
+
+            <div class="mt-8 flex items-center justify-center gap-4 animate-fade-in" style="animation-delay: 400ms;">
+                <div class="h-px w-16 bg-gradient-to-r from-transparent to-pink-500/50"></div>
+                <div class="text-3xl">🌺</div>
+                <div class="h-px w-16 bg-gradient-to-l from-transparent to-pink-500/50"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Open When Cards -->
+    <section class="relative z-10 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-4">
+                <div class="text-5xl mb-4 animate-float">🌷</div>
+                <h2 class="font-display text-3xl md:text-4xl text-pink-700 mb-4 animate-fade-in">
+                    Open When...
+                </h2>
+            </div>
+            <p class="text-center text-pink-600 mb-12 animate-fade-in" style="animation-delay: 100ms;">
+                Click on any card to reveal a special message just for you, Psyduck ✨
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-container"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-12 px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-6xl mb-4 animate-heart-beat">🌹</div>
+            <p class="font-display text-2xl md:text-3xl text-gradient mb-4">
+                From Haters to Lovers 💗
+            </p>
+            <p class="text-pink-700">
+                Made with all my love, just for you, my Psyduck
+            </p>
+            <div class="mt-6 flex justify-center gap-3 text-4xl">
+                <span class="animate-float" style="animation-delay: 0s;">🌸</span>
+                <span class="animate-float" style="animation-delay: 0.5s;">🌺</span>
+                <span class="animate-float" style="animation-delay: 1s;">🌷</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="text-center mb-6" id="modal-icon"></div>
+            <div id="modal-image-container"></div>
+            <h2 class="font-display text-3xl text-gradient mb-4 text-center" id="modal-title"></h2>
+            <p class="text-pink-800 leading-relaxed" id="modal-message" style="white-space: pre-line;"></p>
+            <div class="text-center mt-6 text-4xl">🌸</div>
+        </div>
+    </div>
+
+    <script>
+        const openWhenCards = [
+            {
+                title: "Open When You're Sad",
+                icon: `<div class="text-5xl">🥀</div>`,
+                image: "photo1.jpg.jpeg", // Replace with your photo booth strips
+                message: `heyyy babe I know sometimes shit just get to you everything feels heavy and nothing feel worth but i want you to remember that there will be days where things wont go your way there will be days where you will feel helpless i just want you to remember all the good moments you had over the year . You are very strong and you can get through whatever things are being thrown at you I am always with you .If you think those tears are sign of weakness nahh they aren't let them out i am always here right beside you holding your hand i will be there forever
+
+forehead kisses 💕`,
+            },
+            {
+                title: "Open When You Feel Low on Confidence",
+                icon: `<div class="text-5xl">🌟</div>`,
+                image: "photo2.jpg.jpeg", // Replace with mall escalator photo
+                message: `BABE LEMME REMIND you that you are the one who are the one who handled a lot of bs throughout and let it not affect you in the longer run if thats not QUEEN Energy then idk what is it you are absolutely amazing you can literally do anything if you want to do it Dont let anything make you feel less there will be times where you will feel that you are not enough but thats not at all the case you are good enough to do anything BUT THATS NOT TRUE AT ALL  I BELIEVE IN YOU AND I AM PROUD OF YOU
+
+forehead kisses 👑`,
+            },
+            {
+                title: "Open When You Feel Happy",
+                icon: `<div class="text-5xl">🌺</div>`,
+                image: "photo3.jpg.jpeg", // Replace with cafe selfie
+                message: `YESSS! Your happiness makes my heart explode with joy! Seeing you this happy reminds me how incredibly lucky I am that you gave me  the guy you used to hate  a chance at your heart. From that first meeting exactly one year ago to right now, 6 months into this beautiful journey... every moment has been pure magic! You deserve every single bit of this happiness and a million times more. Thank you for choosing to love me. Seeing you happy is my favorite thing in the world! 🎉💕`,
+            },
+            {
+                title: "Open When Everyone Feels Against You",
+                icon: `<div class="text-5xl">🛡️</div>`,
+                image: "photo4.jpg.jpeg", // Replace with blurry night photo
+                message: `My darling Netra, remember  I am ALWAYS, ALWAYS on your team. No matter what anyone says, no matter what happens, my love for you is unshakeable. You're not alone in this fight, Babe. We've already proven everyone wrong once - we can do it again and again. Even though we are arguing with each other we always will be on the same team against the problem and against this world I've got your back today, tomorrow, and forever. You and me against the world! 🛡️💗
+
+(NETRA WHAT IS THIS BEHAVOURRRR??? I AM ALWAYS WITH YOU MY LOVE)`,
+            },
+            {
+                title: "Open When You Miss Me",
+                icon: `<div class="text-5xl">🌹</div>`,
+                image: "photo5.jpg.jpeg", // Replace with night selfie
+                message: `Close your eyes, Babe, and feel my arms wrapped tight around you. Can you feel it? It's crazy to think that exactly one year ago today we met for the first time  you probably wanted to run away from me! And now? I can't imagine a single day without you. Even when we're apart, my heart beats perfectly in sync with yours. Every moment without you feels incomplete, but know that you're ALWAYS in my thoughts. Look at the moon tonight  I'm probably staring at it too, thinking about my favorite person in the whole universe. Distance means absolutely nothing when someone means everything. I miss you. I love you. Always. 🌙💕`,
+            },
+            {
+                title: "Open When You Can't Sleep",
+                icon: `<div class="text-5xl">☁️</div>`,
+                image: "photo6.jpg.jpeg", // Replace with traditional wear photo
+                message: `Hey sleepyhead who can't sleep Let my words be your lorry tonight, Netra. Close those beautiful eyes and count the stars  each one is a reason why I love you cause the number of stars which is there in the universe is directly proportional to how much i love you . Breathe slowly... in and out... relax that gorgeous mind of yours. Think about our journey  from just knowing each one year ago today, to lovers for these incredible 6 months. Every challenge we faced, we conquered together. Everything will be okay. Sweet dreams are waiting for you, my bbg. I'll meet you there. Goodnight, my love. Sleep tight. 
+
+and remember sparrow aap yeh kya kar rahe hooooooo???? 🌟💤`,
+            },
+        ];
+
+        // Create cards
+        const cardsContainer = document.getElementById('cards-container');
+        openWhenCards.forEach((card, index) => {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'card rounded-2xl p-6 shadow-lg animate-fade-in';
+            cardDiv.style.animationDelay = `${index * 100}ms`;
+            cardDiv.innerHTML = `
+                <div class="text-center mb-4">${card.icon}</div>
+                <h3 class="font-semibold text-lg text-pink-700 mt-4 text-center">${card.title}</h3>
+                <p class="text-sm text-pink-500 mt-2 text-center">Click to open 💌</p>
+            `;
+            cardDiv.onclick = () => openModal(card);
+            cardsContainer.appendChild(cardDiv);
+        });
+
+        // Modal functions
+        const modal = document.getElementById('modal');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        function openModal(card) {
+            document.getElementById('modal-icon').innerHTML = card.icon;
+            document.getElementById('modal-title').textContent = card.title;
+            document.getElementById('modal-message').textContent = card.message;
+            
+            // Add image
+            const imageContainer = document.getElementById('modal-image-container');
+            imageContainer.innerHTML = `
+            <img 
+                src="${card.image}"
+                alt="Memory"
+                class="modal-image"
+            />`;
+
+            
+            modal.style.display = 'block';
+        }
+
+        closeBtn.onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; }
+
+        // Floating petals
+        const petals = ['🌸', '🌺', '🌷', '🌹', '🌼'];
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'floating-petal';
+            petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            petal.style.animationDuration = (Math.random() * 5 + 10) + 's';
+            document.getElementById('petals-container').appendChild(petal);
+            setTimeout(() => petal.remove(), 15000);
+        }
+
+        setInterval(createPetal, 1500);
+    </script>
+</body>
+</html>
